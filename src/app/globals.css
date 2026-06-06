@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+:root {
+  --ios-bg: #F2F2F7;
+  --ios-card: #FFFFFF;
+  --ios-blue: #007AFF;
+  --ios-green: #34C759;
+  --ios-red: #FF3B30;
+  --ios-orange: #FF9500;
+  --ios-purple: #AF52DE;
+  --ios-pink: #FF2D55;
+  --ios-teal: #5AC8FA;
+  --ios-gray: #8E8E93;
+  --ios-gray2: #AEAEB2;
+  --ios-gray3: #C7C7CC;
+  --ios-gray4: #D1D1D6;
+  --ios-gray5: #E5E5EA;
+  --ios-gray6: #F2F2F7;
+  --ios-text: #000000;
+  --ios-text2: #3C3C43;
+  --ios-text3: #8E8E93;
+  --ios-separator: rgba(60, 60, 67, 0.12);
+  --ios-tab-bar: rgba(249, 249, 249, 0.94);
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text',
+    'Helvetica Neue', Arial, sans-serif;
+}
+
+body {
+  background: var(--ios-bg);
+  color: var(--ios-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  overscroll-behavior: none;
+}
+
+/* Safe area */
+.safe-bottom { padding-bottom: env(safe-area-inset-bottom, 0px); }
+.safe-top { padding-top: env(safe-area-inset-top, 0px); }
+
+/* iOS-style scrollbar */
+::-webkit-scrollbar { display: none; }
+* { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Number input spinners */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; }
+input[type="number"] { -moz-appearance: textfield; }
+
+/* iOS-style input */
+.ios-input {
+  width: 100%;
+  background: var(--ios-card);
+  border: none;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 17px;
+  color: var(--ios-text);
+  outline: none;
+  font-family: var(--font-sans);
+}
+.ios-input::placeholder { color: var(--ios-gray2); }
+.ios-input:focus { box-shadow: 0 0 0 2px rgba(0, 122, 255, 0.3); }
+
+/* iOS segmented control */
+.ios-segment {
+  background: rgba(118, 118, 128, 0.12);
+  border-radius: 8px;
+  padding: 2px;
+  display: flex;
+}
+.ios-segment-btn {
+  flex: 1;
+  padding: 6px 12px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  transition: all 0.2s ease;
+  color: var(--ios-text);
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+.ios-segment-btn.active {
+  background: white;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
+}
+
+/* iOS card */
+.ios-card {
+  background: var(--ios-card);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* iOS list item */
+.ios-list-item {
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  gap: 12px;
+}
+.ios-list-item + .ios-list-item {
+  border-top: 0.5px solid var(--ios-separator);
+  margin-left: 16px;
+  padding-left: 0;
+}
+
+/* Smooth page transitions */
+.page-enter { animation: pageSlideIn 0.25s ease-out; }
+@keyframes pageSlideIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* iOS button press effect */
+.ios-press:active {
+  opacity: 0.6;
+  transform: scale(0.98);
+  transition: all 0.1s;
+}
+
+/* Ring animation */
+@keyframes ringPulse {
+  0%, 100% { filter: drop-shadow(0 0 4px rgba(0,122,255,0.2)); }
+  50% { filter: drop-shadow(0 0 12px rgba(0,122,255,0.4)); }
+}
